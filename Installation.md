@@ -36,3 +36,6 @@ You can additionally install from source code. This allows you to modify the Pyt
     ```
     python3 src/instawebhooks <INSTAGRAM_USERNAME> <DISCORD_WEBHOOK_URL>
     ```
+
+## From [development container](https://containers.dev/)
+
