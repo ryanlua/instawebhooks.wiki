@@ -1,1 +1,1 @@
-👋 
+InstaWebhooks is a Python CLI powered by [Instaloader](https://instaloader.github.io/) which allows you to monitor any Instagram account for new posts and then send them to a [Discord webhook](https://discord.com/developers/docs/resources/webhook).
