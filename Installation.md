@@ -37,7 +37,7 @@ For more information about creating a codespace, see "[Creating a codespace for 
 
 1. Follow the [installation steps for Visual Studio Code Dev Containers](https://code.visualstudio.com/docs/devcontainers/containers#_installation).
 2. Click the "Open in Dev Containers" badge or locally clone this repository and click "Reopen in Container" from the [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers).
-![Open](https://github.com/user-attachments/assets/33d7b516-b911-403b-ae95-a8296a4dc90b)
+![Reopen in Container](https://github.com/user-attachments/assets/c1fb1ba6-a423-4e03-9d69-d7df6635583d)
 3. Wait for the codespace to be created and fully loaded. InstaWebhooks will be installed automatically; you can run `instawebhooks --help` to check
 
 For more information about dev containers in Visual Studio Code, see "[Developing inside a Container](https://code.visualstudio.com/docs/devcontainers/containers#_installation)".
