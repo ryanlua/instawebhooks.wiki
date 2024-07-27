@@ -5,9 +5,58 @@ $ instawebhooks
 usage: instawebhooks [-h] [-v] [-i REFRESH_INTERVAL] [-c MESSAGE_CONTENT] [-e] [--version] instagram_username discord_webhook_url
 ```
 
-# Positional Arguments
+## Examples
 
-## `INSTAGRAM_USERNAME`
+In the below templates, replace `<INSTAGRAM_USERNAME>` with the Instagram username you want to monitor and `<DISCORD_WEBHOOK_URL>` with the Discord webhook URL you want to send new posts to.
+
+Your command should look similar to this:
+
+```
+instawebhooks raenlua https://discord.com/api/webhooks/0123456789/abcdefghijklmnopqrstuvwxyz
+```
+
+### Templates
+
+> [!NOTE]
+>
+> The default refresh interval is 1 hour (3600 seconds), and the default message content is an empty string.
+
+
+Send new posts every hour:
+
+```
+instawebhooks <INSTAGRAM_USERNAME> <DISCORD_WEBHOOK_URL>
+```
+
+Send new posts every hour with verbose logging:
+
+```
+instawebhooks -v <INSTAGRAM_USERNAME> <DISCORD_WEBHOOK_URL>
+```
+
+Send new posts every 30 minutes:
+
+```
+instawebhooks -i 1800 <INSTAGRAM_USERNAME> <DISCORD_WEBHOOK_URL>
+```
+
+Send new posts every hour with a custom message:
+
+```
+instawebhooks -c "New post from {owner_name}: {post_url}" <INSTAGRAM_USERNAME> <DISCORD_WEBHOOK_URL>
+```
+
+Send new posts every hour with no embed and a custom message:
+
+```
+instawebhooks -e -c "New post from {owner_name}: {post_url}" <INSTAGRAM_USERNAME> <DISCORD_WEBHOOK_URL>
+```
+
+## Reference
+
+### Positional Arguments
+
+#### `INSTAGRAM_USERNAME`
 
 The Instagram username to monitor for new posts.
 
@@ -18,13 +67,7 @@ Usernames must follow the Instagram username format:
 * Is between 2 and 30 characters long.
 * Ends with an alphanumeric character or underscore.
 
-### Example values
-
-* `instagram`
-* `instagram.official`
-* `instagram_official`
-
-## `DISCORD_WEBHOOK_URL`
+#### `DISCORD_WEBHOOK_URL`
 
 The Discord webhook URL to send new posts to.
 
@@ -33,44 +76,13 @@ URLs must follow the Discord webhook URL format:
 * `https://discord.com/api/webhooks/{webhook_id}/{webhook_token}`
 * `https://discordapp.com/api/webhooks/{webhook_id}/{webhook_token}`
 
-### Example values
+### Optional Arguments
 
-* `https://discord.com/api/webhooks/123456789012345678/abcdefghijklmnopqrstuvwx`
-* `https://discordapp.com/api/webhooks/123456789012345678/abcdefghijklmnopqrstuvwx`
-
-# Optional Arguments
-
-## `-h, --help`
+#### `-h, --help`
 
 Show this help message and exit.
 
-### Example
-
-```console
-$ instawebhooks -h
-
-usage: instawebhooks [-h] [-v] [-i REFRESH_INTERVAL] [-c MESSAGE_CONTENT] [-e] [--version] instagram_username discord_webhook_url
-
-Monitor Instagram accounts for new posts and send them to a Discord webhook
-
-positional arguments:
-  instagram_username    the Instagram username to monitor for new posts
-  discord_webhook_url   the Discord webhook URL to send new posts to
-
-options:
-  -h, --help            show this help message and exit
-  -v, --verbose         increase output verbosity
-  -i REFRESH_INTERVAL, --refresh-interval REFRESH_INTERVAL
-                        time in seconds to wait before checking for new posts again
-  -c MESSAGE_CONTENT, --message-content MESSAGE_CONTENT
-                        the message content to send with the webhook
-  -e, --no-embed        don't show the post embed and only send message content
-  --version             show program's version number and exit
-
-https://github.com/RaenLua/InstaWebhooks
-```
-
-## `-v, --verbose`
+#### `-v, --verbose`
 
 Enable verbose logging.
 
@@ -80,27 +92,11 @@ Changes the logging level to debug, showing the following logs in addition to th
 * If a new post is found or not.
 * When a post is sent to Discord.
 
-### Example
-
-```console
-$ instawebhooks INSTAGRAM_USERNAME DISCORD_WEBHOOK_URL -v
-
-Verbose output enabled.
-```
-
-## `-i REFRESH_INTERVAL, --refresh-interval REFRESH_INTERVAL`
+#### `-i REFRESH_INTERVAL, --refresh-interval REFRESH_INTERVAL`
 
 The refresh interval to check for new posts in seconds (default: 3600).
 
-### Example
-
-This will check for new posts every 30 minutes (1800 seconds).
-
-```console
-$ instawebhooks INSTAGRAM_USERNAME DISCORD_WEBHOOK_URL -i 1800
-```
-
-## `-c MESSAGE_CONTENT, --message-content MESSAGE_CONTENT`
+#### `-c MESSAGE_CONTENT, --message-content MESSAGE_CONTENT`
 
 The message content to send to Discord (default: "").
 
@@ -121,24 +117,8 @@ Accepts placeholders for the post information:
 * `{post_image_url}` - The post's image URL
     * `https://www.instagram.com/p/C8wRGmyR-6N/media`
 
-### Example
-
-This will send a message to Discord with the post URL and the owner's name along with the post embed.
-
-```console
-$ instawebhooks instagram discord_webhook_url -c "New post from {owner_name}: {post_url}"
-```
-
-## `-e, --no-embed`
+#### `-e, --no-embed`
 
 Don't show the post embed and only send message content
 
 A message content must be provided when using this option. Empty messages cannot be sent.
-
-### Example
-
-This will send a message to Discord with the post URL and the owner's name without the post embed.
-
-```console
-$ instawebhooks instagram discord_webhook_url -e -c "New post from {owner_name}: {post_url}"
-```
