@@ -60,5 +60,5 @@ You can additionally install from source code. This allows you to modify the Pyt
     ```
 4. Enter [Development Mode](https://setuptools.pypa.io/en/latest/userguide/development_mode.html):
     ```
-    pip install --editable .
+    pip3 install --editable .
     ```
