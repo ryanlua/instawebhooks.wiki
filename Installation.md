@@ -10,7 +10,7 @@ To install:
 pip3 install instawebhooks
 ```
 
-To upgrade to it's latest release:
+To upgrade to its latest release:
 
 ```
 pip3 install --upgrade instawebhooks
@@ -27,7 +27,7 @@ We fully support [development containers](https://containers.dev/) for easily ge
 1. To get started, click the "Open in GitHub Codespaces" badge or the Code button, then click the Codespaces tab, and "Create codespace on main"
 ![Create codespace on main](https://github.com/user-attachments/assets/229f37b8-9650-4809-b79a-37a565f6c855)
 2. You may be prompted to configure your codespace, you can leave it alone since the default configuration is adequate enough
-3. Wait for the codespace to be created and fully loaded. InstaWebhooks will be installed automatically; you can run `instawebhooks --help` to check
+3. Wait for the codespace to be created and fully loaded. InstaWebhooks will be installed automatically.
 
 For more information about creating a codespace, see "[Creating a codespace for a repository](https://docs.github.com/en/codespaces/developing-in-a-codespace/creating-a-codespace-for-a-repository)."
 
@@ -38,7 +38,7 @@ For more information about creating a codespace, see "[Creating a codespace for 
 1. Follow the [installation steps for Visual Studio Code Dev Containers](https://code.visualstudio.com/docs/devcontainers/containers#_installation).
 2. Click the "Open in Dev Containers" badge or locally clone this repository and click "Reopen in Container" from the [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers).
 ![Reopen in Container](https://github.com/user-attachments/assets/c1fb1ba6-a423-4e03-9d69-d7df6635583d)
-3. Wait for the codespace to be created and fully loaded. InstaWebhooks will be installed automatically; you can run `instawebhooks --help` to check
+3. Wait for the codespace to be created and fully loaded. InstaWebhooks will be installed automatically.
 
 For more information about dev containers in Visual Studio Code, see "[Developing inside a Container](https://code.visualstudio.com/docs/devcontainers/containers#_installation)".
 
@@ -58,7 +58,7 @@ You can additionally install from source code. This allows you to modify the Pyt
     ```
     pip3 install -r requirements.txt
     ```
-4. Now you are done. To run InstaWebhooks just call the file like you would with any other CLI
+4. Enter [Development Mode](https://setuptools.pypa.io/en/latest/userguide/development_mode.html):
     ```
-    python3 src/instawebhooks <INSTAGRAM_USERNAME> <DISCORD_WEBHOOK_URL>
+    pip install --editable .
     ```
