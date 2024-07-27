@@ -7,7 +7,7 @@ With [Python](https://www.python.org/) installed, run the below to install Insta
 ```console
 $ pip3 install instawebhooks
 
-$ instawebhooks raenlua https://discord.com/api/webhooks/1234567890/1234567890
+$ instawebhooks raenlua https://discord.com/api/webhooks/123456789012345678/abcdefghijklmnopqrstuvwx
 ```
 
 For more ways to install, see "[Installation](https://github.com/RyanLua/InstaWebhooks/wiki/Installation)."
