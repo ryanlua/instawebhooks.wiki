@@ -94,6 +94,9 @@ Changes the logging level to debug, showing the following logs in addition to th
 
 #### `-i REFRESH_INTERVAL, --refresh-interval REFRESH_INTERVAL`
 
+> [!CAUTION]
+> Do not set the refresh interval too low or you may be [rate limited by Instagram](https://instaloader.github.io/troubleshooting.html#too-many-requests). 
+
 The refresh interval to check for new posts in seconds (default: 3600).
 
 #### `-c MESSAGE_CONTENT, --message-content MESSAGE_CONTENT`
