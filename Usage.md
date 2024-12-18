@@ -9,20 +9,7 @@ usage: instawebhooks [-h] [-v] [-i REFRESH_INTERVAL] [-c MESSAGE_CONTENT] [-e] [
 
 In the below templates, replace `<INSTAGRAM_USERNAME>` with the Instagram username you want to monitor and `<DISCORD_WEBHOOK_URL>` with the Discord webhook URL you want to send new posts to.
 
-Your command should look similar to this:
-
-```
-instawebhooks raenlua https://discord.com/api/webhooks/0123456789/abcdefghijklmnopqrstuvwxyz
-```
-
-### Templates
-
-> [!NOTE]
->
-> The default refresh interval is 1 hour (3600 seconds), and the default message content is an empty string.
-
-
-Send new posts every hour:
+* Send new posts every hour:
 
 ```
 instawebhooks <INSTAGRAM_USERNAME> <DISCORD_WEBHOOK_URL>
@@ -34,19 +21,19 @@ Send new posts every hour with verbose logging:
 instawebhooks -v <INSTAGRAM_USERNAME> <DISCORD_WEBHOOK_URL>
 ```
 
-Send new posts every 30 minutes:
+* Send new posts every 30 minutes:
 
 ```
 instawebhooks -i 1800 <INSTAGRAM_USERNAME> <DISCORD_WEBHOOK_URL>
 ```
 
-Send new posts every hour with a custom message:
+* Send new posts every hour with a custom message:
 
 ```
 instawebhooks -c "New post from {owner_name}: {post_url}" <INSTAGRAM_USERNAME> <DISCORD_WEBHOOK_URL>
 ```
 
-Send new posts every hour with no embed and a custom message:
+* Send new posts every hour with no embed and a custom message:
 
 ```
 instawebhooks -e -c "New post from {owner_name}: {post_url}" <INSTAGRAM_USERNAME> <DISCORD_WEBHOOK_URL>
